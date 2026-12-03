@@ -1,0 +1,98 @@
+/* =========================================================
+   CLARIO DESIGN TOKENS  -  change the theme in ONE place
+   Palette: Navy #0B132B, #1C2541, Slate Blue #3A506B + Teal #5BC0BE
+   Fonts: Playfair Display (headings) + Inter (body)
+   ========================================================= */
+
+:root {
+  /* ---- Fonts ---- */
+  /* Headings, logo, hero titles */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  /* Body, buttons, forms, tables */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* ---- Primary (blue) ---- */
+  --primary-50:  #eef3f7;
+  --primary-100: #dce6ee;
+  --primary-200: #bccddd;
+  --primary-300: #9fb3c8;
+  --primary-400: #6c87a3;
+  --primary-500: #4c6783;
+  --primary-600: #3a506b;
+  --primary-700: #2c3f5a;
+  --primary-800: #1c2541;
+  --primary-900: #0b132b;
+
+  /* ---- Accent (teal) ---- */
+  --accent-50:  #edf9f9;
+  --accent-100: #d3f0ef;
+  --accent-400: #5bc0be;   /* brand teal (use on dark backgrounds / highlights) */
+  --accent-500: #5bc0be;
+  --accent-600: #2e8c8a;
+  --accent-700: #226e6d;
+
+  /* ---- Neutrals (slate) ---- */
+  --neutral-0:   #ffffff;
+  --neutral-50:  #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1c2541;
+  --neutral-900: #0b132b;
+
+  /* ---- Status colors (fixed meaning) ---- */
+  --success-50:  #ecfdf3;
+  --success-600: #16a34a;
+  --success-700: #15803d;
+
+  --warning-50:  #fffaeb;
+  --warning-600: #d97706;
+  --warning-700: #b45309;
+
+  --danger-50:  #fef2f2;
+  --danger-600: #dc2626;
+  --danger-700: #b91c1c;
+
+  /* ---- Semantic aliases ---- */
+  --bg-page:    var(--neutral-50);
+  --bg-card:    var(--neutral-0);
+  --bg-sidebar: var(--neutral-900);
+  --text-main:  var(--neutral-800);
+  --text-muted: var(--neutral-500);
+  --border:     var(--neutral-200);
+
+  /* ---- Gradients ---- */
+  --grad-primary: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+  --grad-hero:    linear-gradient(120deg, var(--primary-900), var(--primary-800) 55%, var(--primary-600));
+  --grad-dark:    linear-gradient(160deg, var(--primary-900), var(--primary-800));
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+  --shadow-primary: 0 8px 20px rgba(58, 80, 107, 0.25);
+
+  /* ---- Motion ---- */
+  --transition: 180ms ease;
+
+  /* ---- Legacy names (kept so nothing breaks) ---- */
+  --clario-navy: var(--neutral-900);
+  --clario-dark: var(--primary-900);
+  --clario-blue: var(--primary-600);
+  --clario-teal: var(--accent-600);
+  --clario-background: var(--bg-page);
+  --clario-white: var(--neutral-0);
+  --clario-text: var(--text-main);
+  --clario-muted: var(--text-muted);
+  --clario-border: var(--border);
+}

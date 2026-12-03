@@ -1,0 +1,99 @@
+/* =================================
+   CLARIO - GLOBAL APP STYLES
+   STYLE A - MODERN PROFESSIONAL
+================================= */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Prevent horizontal overflow */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Responsive images */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive tables */
+
+table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+/* Mobile-friendly form elements */
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+/* Smooth scrolling */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Clario theme consistency */
+
+:root {
+  --clario-navy: #172b55;
+  --clario-dark: #101f40;
+  --clario-purple: #6941c6;
+  --clario-blue: #4169e1;
+  --clario-background: #f5f7fc;
+  --clario-white: #ffffff;
+  --clario-text: #172033;
+  --clario-muted: #748096;
+  --clario-border: #e6eaf2;
+}
+
+/* Text selection */
+
+::selection {
+  background: #ded4fa;
+  color: #172b55;
+}
+
+/* Better focus visibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #6941c6;
+  outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  img {
+    object-fit: contain;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,284 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+/* =========================================================
+   CLARIO - GLOBAL BASE STYLES
+   All colors, fonts, radius and shadows come from
+   src/styles/Theme.css  (edit that file to re-theme the app)
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--bg-page);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root, .app { width: 100%; min-height: 100vh; }
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Typography ---------- */
+
+/* Heading font: headings, logo text, brand names, hero titles, page titles */
+h1, h2, h3, h4, h5, h6,
+[class$="-logo"], [class$="-brand"], [class$="-heading"],
+.clario-logo, .footer-clario-logo, .clario-footer-brand,
+.requests-title, .customer-page-title, .support-admin-title,
+.clario-hero-content h1, .support-hero h1, .support-hero h2 {
+  font-family: var(--font-heading);
+}
+
+/* Small supporting text inside heading blocks stays in the body font */
+[class$="-heading"] p, [class$="-heading"] span, [class$="-heading"] small,
+[class$="-brand"] p, .requests-title p, .customer-page-title p,
+.support-admin-title p, .clario-footer-brand p {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--neutral-900);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p { color: var(--neutral-600); line-height: 1.6; }
+label { color: var(--neutral-700); font-weight: 500; }
+small { color: var(--text-muted); }
+
+a { color: var(--primary-600); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--accent-600); }
+
+::selection { background: var(--primary-100); color: var(--primary-900); }
+
+/* ---------- Focus (accessibility) ---------- */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+}
+
+/* ---------- Form fields ---------- */
+
+button, input, select, textarea {
+  font-family: inherit;
+  max-width: 100%;
+}
+
+button { cursor: pointer; }
+
+input, textarea, select {
+  color: var(--text-main);
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+input::placeholder, textarea::placeholder { color: var(--neutral-400); }
+
+input:hover, textarea:hover, select:hover { border-color: var(--neutral-400); }
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-500) !important;
+  box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.30) !important;
+}
+
+input:disabled, textarea:disabled, select:disabled {
+  background: var(--neutral-100);
+  color: var(--neutral-400);
+  cursor: not-allowed;
+}
+
+/* ---------- Buttons (one consistent primary style) ---------- */
+
+.create-request-btn, .service-add-btn, .clario-register-btn,
+.clario-primary-btn, .primary-btn, .register-btn {
+  background: var(--grad-primary) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.create-request-btn:hover, .service-add-btn:hover, .clario-register-btn:hover,
+.clario-primary-btn:hover, .primary-btn:hover, .register-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-primary);
+  filter: brightness(1.12);
+}
+
+.create-request-btn:active, .service-add-btn:active, .clario-register-btn:active,
+.clario-primary-btn:active, .primary-btn:active, .register-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------- Cards ---------- */
+
+.card, .stat-card, .dashboard-card, [class*="-stat-card"],
+.customer-management-card, .customer-details-card,
+.support-admin-card, .support-message-details {
+  border-radius: var(--radius-lg) !important;
+}
+
+.dashboard-card, .stat-card, [class*="-stat-card"] {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm) !important;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.dashboard-card:hover, .stat-card:hover, [class*="-stat-card"]:hover {
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* ---------- Tables ---------- */
+
+table { max-width: 100%; border-collapse: separate; border-spacing: 0; }
+
+th {
+  background: var(--neutral-100);
+  color: var(--neutral-600);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td, th { border-color: var(--neutral-200) !important; }
+td { color: var(--neutral-700); }
+tbody tr { transition: background var(--transition); }
+tbody tr:hover td { background: var(--neutral-50); }
+
+/* ---------- Badges / status ---------- */
+
+.badge, .status-badge { border-radius: 999px; font-weight: 600; }
+.success { color: var(--success-700); }
+.danger  { color: var(--danger-700); }
+.info    { color: var(--primary-700); }
+
+/* ---------- Layout shells: sidebars, navbar, hero ---------- */
+
+[class$="-layout"], .dashboard-layout, .notification-layout,
+.profile-layout, .history-layout, .feedback-layout {
+  background: transparent !important;
+}
+
+.dashboard-sidebar, .notification-sidebar, .profile-sidebar, .history-sidebar {
+  background: var(--grad-dark) !important;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.10);
+}
+
+.feedback-sidebar {
+  background: var(--neutral-0) !important;
+  border-right: 1px solid var(--border);
+}
+
+.dashboard-sidebar a:hover, .dashboard-sidebar a.active,
+.notification-sidebar a:hover, .notification-sidebar a.active,
+.profile-sidebar a:hover, .profile-sidebar a.active,
+.history-sidebar a:hover, .history-sidebar a.active {
+  background: rgba(91, 192, 190, 0.16) !important;
+  color: var(--accent-400) !important;
+}
+
+.feedback-nav-link:hover, .feedback-nav-link.active {
+  background: var(--primary-50) !important;
+  color: var(--primary-700) !important;
+}
+
+.dashboard-main, .notification-main, .profile-main, .history-main { background: transparent; }
+
+.clario-navbar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.clario-logo-icon, .support-avatar, .requests-logo-icon {
+  background: var(--grad-primary) !important;
+  box-shadow: var(--shadow-primary);
+}
+
+.support-hero, .catalogue-header {
+  background: var(--grad-hero) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+.clario-home .section-space { position: relative; }
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--neutral-100); }
+::-webkit-scrollbar-thumb { background: var(--neutral-300); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neutral-400); }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .dashboard-sidebar, .notification-sidebar, .profile-sidebar,
+  .history-sidebar, .feedback-sidebar { width: 220px; }
+
+  .dashboard-main, .notification-main, .profile-main, .history-main { padding: 24px; }
+}
+
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  img { object-fit: contain; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout, .notification-layout, .profile-layout,
+  .history-layout, .feedback-layout { display: block; }
+
+  .dashboard-sidebar, .notification-sidebar, .profile-sidebar,
+  .history-sidebar, .feedback-sidebar {
+    width: 100%; min-height: auto; padding: 16px; position: relative;
+  }
+
+  .dashboard-main, .notification-main, .profile-main, .history-main { padding: 18px; }
+
+  .support-hero { margin: 20px 4%; padding: 28px 22px; }
+  .support-topics { margin-left: 4%; margin-right: 4%; grid-template-columns: 1fr; }
+}
+
+/* ---------- Respect reduced-motion settings ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

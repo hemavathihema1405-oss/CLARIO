@@ -1,0 +1,1937 @@
+/* =====================================
+   CLARIO HOME PAGE
+===================================== */
+
+.clario-home {
+  width: 100%;
+  overflow: hidden;
+  background: var(--neutral-0);
+  color: var(--neutral-800);
+  font-family: var(--font-sans);
+}
+
+.clario-home * {
+  box-sizing: border-box;
+}
+
+.clario-home a {
+  text-decoration: none;
+}
+
+.clario-home button {
+  font-family: inherit;
+}
+
+.clario-home .section-space {
+  padding: 100px 7%;
+}
+
+
+/* NAVBAR */
+
+.clario-navbar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--neutral-100);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(15px);
+}
+
+.clario-nav-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clario-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--neutral-800);
+}
+
+.clario-logo-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--grad-primary);
+  color: white;
+  box-shadow: 0 6px 16px rgba(42, 82, 214, 0.25);
+}
+
+.logo-dot {
+  color: var(--primary-600);
+}
+
+.clario-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.clario-nav-links a {
+  color: var(--neutral-500);
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.clario-nav-links a:hover {
+  color: var(--primary-600);
+}
+
+.clario-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.clario-login-btn {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neutral-700);
+}
+
+.clario-register-btn,
+.clario-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 21px;
+  border-radius: var(--radius-md);
+  color: white;
+  background: var(--grad-primary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s;
+  border: none;
+}
+
+.clario-register-btn:hover,
+.clario-primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(42, 82, 214, 0.25);
+}
+
+.clario-menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--neutral-700);
+  cursor: pointer;
+}
+
+
+/* HERO */
+
+.clario-hero {
+  position: relative;
+  padding: 90px 7% 105px;
+  background:
+    radial-gradient(circle at 80% 20%, var(--primary-50) 0, transparent 32%),
+    linear-gradient(120deg, var(--primary-50), var(--primary-50));
+  overflow: hidden;
+}
+
+.clario-hero-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circle-one {
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(42, 82, 214, 0.12);
+  top: -190px;
+  right: -100px;
+}
+
+.circle-two {
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(42, 82, 214, 0.12);
+  bottom: -170px;
+  left: -100px;
+}
+
+.clario-hero-container {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 55px;
+  position: relative;
+  z-index: 2;
+}
+
+.clario-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  margin-bottom: 27px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--success-600);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(39, 189, 139, 0.12);
+}
+
+.clario-hero-content h1 {
+  color: var(--neutral-800);
+  font-size: clamp(40px, 4.5vw, 63px);
+  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -2.8px;
+}
+
+.clario-hero-content h1 span {
+  color: var(--primary-600);
+}
+
+.clario-hero-content > p {
+  max-width: 510px;
+  color: var(--neutral-500);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 25px 0 30px;
+}
+
+.clario-hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.clario-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 21px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  color: var(--neutral-700);
+  font-size: 13px;
+  font-weight: 700;
+  background: white;
+  transition: 0.3s;
+}
+
+.clario-secondary-btn:hover {
+  border-color: var(--primary-600);
+  color: var(--primary-600);
+  transform: translateY(-2px);
+}
+
+.clario-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.trust-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--neutral-500);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trust-check svg {
+  color: var(--success-700);
+}
+
+
+/* DASHBOARD PREVIEW */
+
+.clario-hero-visual {
+  position: relative;
+  padding: 15px;
+}
+
+.clario-dashboard-preview {
+  position: relative;
+  z-index: 2;
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.16);
+  border: 1px solid var(--primary-50);
+  transform: rotate(1deg);
+}
+
+.mockup-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.mockup-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.mockup-dots span {
+  width: 8px;
+  height: 8px;
+  background: var(--neutral-200);
+  border-radius: 50%;
+}
+
+.mockup-dots span:first-child {
+  background: var(--danger-600);
+}
+
+.mockup-dots span:nth-child(2) {
+  background: var(--warning-600);
+}
+
+.mockup-dots span:nth-child(3) {
+  background: var(--success-600);
+}
+
+.mockup-title {
+  color: var(--neutral-500);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mockup-user {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-600);
+  background: var(--primary-50);
+  border-radius: 50%;
+}
+
+.mockup-body {
+  padding: 25px;
+}
+
+.mockup-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.mockup-heading span {
+  color: var(--neutral-500);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.mockup-heading h3 {
+  color: var(--neutral-700);
+  font-size: 19px;
+  margin-top: 7px;
+}
+
+.mockup-heading p {
+  color: var(--neutral-500);
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.mockup-bell {
+  position: relative;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  color: var(--neutral-500);
+}
+
+.mockup-bell i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--danger-600);
+  border: 1px solid white;
+  border-radius: 50%;
+  top: 5px;
+  right: 5px;
+}
+
+.mockup-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.mockup-stat {
+  padding: 15px;
+  background: var(--primary-50);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+}
+
+.mockup-stat-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  margin-bottom: 11px;
+}
+
+.mockup-stat-icon.purple,
+.activity-icon.purple {
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.mockup-stat-icon.orange {
+  background: var(--warning-50);
+  color: var(--warning-700);
+}
+
+.mockup-stat-icon.green,
+.activity-icon.green {
+  background: var(--success-50);
+  color: var(--success-700);
+}
+
+.mockup-stat-icon.blue {
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.mockup-stat > span {
+  display: block;
+  color: var(--neutral-500);
+  font-size: 10px;
+}
+
+.mockup-stat h2 {
+  color: var(--neutral-700);
+  font-size: 25px;
+  margin-top: 5px;
+}
+
+.mockup-stat small {
+  display: block;
+  color: var(--neutral-500);
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.mockup-activity {
+  margin-top: 25px;
+}
+
+.mockup-activity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mockup-activity-heading h4 {
+  font-size: 13px;
+  color: var(--neutral-700);
+}
+
+.mockup-activity-heading span {
+  color: var(--primary-600);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mockup-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--neutral-100);
+}
+
+.activity-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.mockup-activity-item > div:nth-child(2) {
+  flex: 1;
+}
+
+.mockup-activity-item strong {
+  display: block;
+  color: var(--neutral-700);
+  font-size: 10px;
+}
+
+.mockup-activity-item p {
+  color: var(--neutral-500);
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.mockup-status {
+  font-size: 8px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: var(--radius-xl);
+}
+
+.mockup-status.pending {
+  background: var(--warning-50);
+  color: var(--warning-700);
+}
+
+.mockup-status.completed {
+  background: var(--success-50);
+  color: var(--success-700);
+}
+
+.clario-floating-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 17px;
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
+  
+}
+
+.floating-performance {
+  top: 35px;
+  right: -25px;
+}
+
+.floating-rating {
+  bottom: 15px;
+  left: -35px;
+  animation-delay: 1s;
+}
+
+.floating-card-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+}
+
+.floating-card-icon.green {
+  color: var(--success-700);
+  background: var(--success-50);
+}
+
+.floating-card-icon.yellow {
+  color: var(--warning-700);
+  background: var(--warning-50);
+}
+
+.clario-floating-card strong {
+  display: block;
+  color: var(--neutral-700);
+  font-size: 10px;
+}
+
+.clario-floating-card p {
+  color: var(--neutral-500);
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+@keyframes clario-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+
+/* STATISTICS */
+
+.clario-stats {
+  padding: 35px 7%;
+  background: white;
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.clario-stats-container {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+
+.clario-stat-item {
+  border-right: 1px solid var(--neutral-100);
+}
+
+.clario-stat-item:last-child {
+  border: none;
+}
+
+.clario-stat-item h2 {
+  font-size: 29px;
+  font-weight: 700;
+  color: var(--primary-600);
+}
+
+.clario-stat-item p {
+  font-size: 11px;
+  color: var(--neutral-500);
+  margin-top: 7px;
+}
+
+
+/* SECTION HEADINGS */
+
+.clario-section-heading {
+  max-width: 680px;
+  text-align: center;
+  margin: 0 auto 55px;
+}
+
+.clario-section-label {
+  color: var(--primary-600);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.clario-section-heading h2 {
+  color: var(--neutral-700);
+  font-size: 39px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin-top: 15px;
+}
+
+.clario-section-heading h2 span {
+  color: var(--primary-600);
+}
+
+.clario-section-heading p {
+  color: var(--neutral-500);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 17px;
+}
+
+
+/* SERVICES */
+
+.clario-services {
+  background: white;
+}
+
+.clario-services-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.clario-service-card {
+  padding: 30px;
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-lg);
+  background: white;
+  transition: 0.3s;
+}
+
+.clario-service-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--primary-100);
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.09);
+}
+
+.clario-service-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  margin-bottom: 22px;
+}
+
+.clario-service-icon.blue,
+.why-icon.blue {
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.clario-service-icon.purple,
+.why-icon.purple {
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.clario-service-icon.green,
+.why-icon.green {
+  background: var(--success-50);
+  color: var(--success-700);
+}
+
+.clario-service-icon.orange {
+  background: var(--warning-50);
+  color: var(--warning-700);
+}
+
+.clario-service-icon.pink {
+  background: var(--accent-50);
+  color: var(--accent-700);
+}
+
+.clario-service-icon.cyan {
+  background: var(--accent-50);
+  color: var(--accent-700);
+}
+
+.clario-service-card h3 {
+  color: var(--neutral-700);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.clario-service-card p {
+  color: var(--neutral-500);
+  font-size: 12px;
+  line-height: 1.9;
+  min-height: 68px;
+}
+
+.clario-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--primary-600);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* ABOUT */
+
+.clario-about {
+  background: var(--primary-50);
+}
+
+.clario-about-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.clario-about-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.clario-about-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 410px;
+  padding: 38px;
+  border-radius: var(--radius-xl);
+  background: var(--grad-primary);
+  color: white;
+  box-shadow: 0 25px 55px rgba(42, 82, 214, 0.23);
+}
+
+.about-decoration-circle {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: var(--primary-50);
+  top: -25px;
+  left: -25px;
+}
+
+.about-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-main-icon {
+  width: 57px;
+  height: 57px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.about-card-top > span {
+  color: var(--primary-100);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.clario-about-card h3 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin-top: 30px;
+}
+
+.clario-about-card > p {
+  color: var(--primary-100);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+
+.about-card-line {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 25px 0;
+}
+
+.about-card-benefit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  color: var(--primary-50);
+  font-size: 11px;
+}
+
+.about-card-benefit svg {
+  color: var(--success-700);
+}
+
+.clario-about-content h2 {
+  color: var(--neutral-700);
+  font-size: 37px;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  margin-top: 16px;
+}
+
+.clario-about-content h2 span {
+  color: var(--primary-600);
+}
+
+.clario-about-content > p {
+  color: var(--neutral-500);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+
+.clario-about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  margin: 25px 0 30px;
+}
+
+.clario-about-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--neutral-500);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.clario-about-feature svg {
+  flex-shrink: 0;
+  color: var(--success-700);
+}
+
+
+/* WHY CHOOSE CLARIO */
+
+.clario-why {
+  background: white;
+}
+
+.clario-why-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.clario-why-card {
+  padding: 35px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--primary-50);
+  border: 1px solid var(--neutral-100);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.clario-why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+}
+
+.why-icon {
+  width: 57px;
+  height: 57px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  margin: 0 auto 20px;
+}
+
+.clario-why-card h3 {
+  color: var(--neutral-700);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.clario-why-card p {
+  color: var(--neutral-500);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+
+/* HOW IT WORKS */
+
+.clario-how {
+  background: var(--primary-50);
+}
+
+.clario-steps-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.clario-step-card {
+  position: relative;
+  padding: 27px 23px;
+  background: white;
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-lg);
+  transition: 0.3s;
+}
+
+.clario-step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+.clario-step-number {
+  color: var(--primary-100);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.clario-step-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  color: var(--primary-600);
+  background: var(--primary-50);
+  margin: 18px 0;
+}
+
+.clario-step-card h3 {
+  color: var(--neutral-700);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.clario-step-card p {
+  color: var(--neutral-500);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.clario-step-arrow {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid var(--neutral-200);
+  color: var(--primary-600);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+
+/* TESTIMONIALS */
+
+.clario-testimonials {
+  background: white;
+}
+
+.clario-testimonial-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.clario-testimonial-card {
+  padding: 29px;
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-lg);
+  transition: 0.3s;
+}
+
+.clario-testimonial-card:hover {
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+  transform: translateY(-5px);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 4px;
+  color: var(--warning-700);
+}
+
+.testimonial-text {
+  min-height: 100px;
+  color: var(--neutral-500);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 20px 0;
+}
+
+.testimonial-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--neutral-100);
+  padding-top: 18px;
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-50);
+  color: var(--primary-600);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.testimonial-user strong {
+  display: block;
+  color: var(--neutral-700);
+  font-size: 11px;
+}
+
+.testimonial-user span {
+  display: block;
+  color: var(--neutral-500);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+
+/* CTA */
+
+.clario-cta {
+  padding: 85px 7%;
+  background: linear-gradient(120deg, var(--neutral-700), var(--neutral-500));
+}
+
+.clario-cta-container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-decoration {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  top: -170px;
+  right: -80px;
+}
+
+.clario-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: auto;
+}
+
+.clario-cta-content > span {
+  color: var(--primary-300);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.clario-cta-content h2 {
+  color: white;
+  font-size: 38px;
+  line-height: 1.3;
+  margin-top: 17px;
+}
+
+.clario-cta-content p {
+  color: var(--neutral-200);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 18px 0 27px;
+}
+
+.clario-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: var(--primary-600);
+  padding: 14px 23px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.clario-cta-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.15);
+}
+
+
+/* FOOTER */
+
+.clario-footer {
+  padding: 60px 7% 20px;
+  background: var(--neutral-700);
+  color: white;
+}
+
+.clario-footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 45px;
+}
+
+.footer-clario-logo {
+  color: white;
+}
+
+.clario-footer-brand p {
+  max-width: 270px;
+  color: var(--neutral-300);
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+
+.clario-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.clario-footer-links h4 {
+  color: white;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.clario-footer-links a,
+.clario-footer-links span {
+  color: var(--neutral-300);
+  font-size: 11px;
+  transition: 0.3s;
+}
+
+.clario-footer-links a:hover {
+  color: white;
+}
+
+.clario-footer-bottom {
+  max-width: 1200px;
+  margin: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--neutral-700);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.clario-footer-bottom p {
+  color: var(--neutral-500);
+  font-size: 10px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+  .clario-nav-links {
+    gap: 18px;
+  }
+
+  .clario-hero-container {
+    gap: 30px;
+  }
+
+  .clario-hero-content h1 {
+    font-size: 48px;
+  }
+
+  .floating-performance {
+    right: -5px;
+  }
+
+  .floating-rating {
+    left: -5px;
+  }
+
+  .clario-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clario-step-arrow {
+    display: none;
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .clario-nav-container {
+    padding: 14px 5%;
+  }
+
+  .clario-nav-links {
+    gap: 13px;
+  }
+
+  .clario-nav-links a {
+    font-size: 11px;
+  }
+
+  .clario-nav-actions {
+    gap: 12px;
+  }
+
+  .clario-register-btn {
+    padding: 11px 13px;
+    font-size: 11px;
+  }
+
+  .clario-hero {
+    padding: 130px 6% 75px;
+  }
+
+  .clario-hero-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .clario-hero-content {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .clario-hero-content > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .clario-hero-buttons,
+  .clario-hero-trust {
+    justify-content: center;
+  }
+
+  .clario-hero-visual {
+    width: 100%;
+    max-width: 620px;
+    margin: auto;
+  }
+
+  .clario-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clario-about-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .clario-about-visual {
+    max-width: 480px;
+    margin: auto;
+    width: 100%;
+  }
+
+  .clario-about-content {
+    max-width: 650px;
+    margin: auto;
+  }
+
+  .clario-why-grid,
+  .clario-testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clario-footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .clario-home .section-space {
+    padding: 70px 6%;
+  }
+
+  .clario-nav-container {
+    padding: 13px 6%;
+  }
+
+  .clario-logo {
+    font-size: 23px;
+  }
+
+  .clario-logo-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .clario-nav-actions {
+    display: none;
+  }
+
+  .clario-menu-btn {
+    display: block;
+  }
+
+  .clario-nav-links {
+    display: none;
+    position: absolute;
+    top: 67px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px 6% 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 21px;
+    box-shadow: 0 12px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  .clario-nav-links.show {
+    display: flex;
+  }
+
+  .clario-nav-links a {
+    font-size: 13px;
+  }
+
+  .clario-hero {
+    padding: 164px 7% 105px;
+  }
+
+  .clario-hero-content h1 {
+    font-size: 41px;
+    letter-spacing: -1.8px;
+  }
+
+  .clario-hero-content > p {
+    font-size: 12px;
+  }
+
+  .clario-hero-trust {
+    gap: 13px;
+  }
+
+  .trust-check {
+    font-size: 10px;
+  }
+
+  .clario-hero-visual {
+    padding: 5px;
+  }
+
+  .mockup-body {
+    padding: 16px;
+  }
+
+  .mockup-stat {
+    padding: 12px;
+  }
+
+  .mockup-stat h2 {
+    font-size: 21px;
+  }
+
+  .clario-floating-card {
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .floating-performance {
+    right: -3px;
+    top: -10px;
+  }
+
+  .floating-rating {
+    left: -3px;
+    bottom: -20px;
+  }
+
+  .clario-floating-card strong {
+    font-size: 8px;
+  }
+
+  .clario-floating-card p {
+    font-size: 8px;
+  }
+
+  .floating-card-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .clario-stats {
+    padding: 30px 5%;
+  }
+
+  .clario-stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 10px;
+  }
+
+  .clario-stat-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .clario-stat-item h2 {
+    font-size: 24px;
+  }
+
+  .clario-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .clario-section-heading h2,
+  .clario-about-content h2 {
+    font-size: 29px;
+  }
+
+  .clario-section-heading p {
+    font-size: 12px;
+  }
+
+  .clario-services-grid,
+  .clario-why-grid,
+  .clario-testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clario-service-card {
+    padding: 25px;
+  }
+
+  .clario-service-card p {
+    min-height: auto;
+  }
+
+  .clario-about-card {
+    padding: 28px;
+  }
+
+  .clario-about-card h3 {
+    font-size: 24px;
+  }
+
+  .clario-about-features {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .clario-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clario-step-card {
+    padding: 25px;
+  }
+
+  .testimonial-text {
+    min-height: auto;
+  }
+
+  .clario-cta {
+    padding: 70px 6%;
+  }
+
+  .clario-cta-content h2 {
+    font-size: 29px;
+  }
+
+  .clario-cta-content p {
+    font-size: 12px;
+  }
+
+  .clario-footer {
+    padding: 50px 6% 20px;
+  }
+
+  .clario-footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .clario-footer-bottom {
+    flex-direction: column;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .clario-hero-content h1 {
+    font-size: 34px;
+  }
+
+  .mockup-activity-item {
+    gap: 6px;
+  }
+
+  .mockup-status {
+    font-size: 7px;
+    padding: 5px;
+  }
+
+  .clario-floating-card {
+    transform: scale(0.9);
+  }
+
+  .clario-footer-container {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* =================================
+   FIXED HOME PAGE NAVBAR
+================================= */
+
+.clario-home {
+  padding-top: 0;
+}
+
+.clario-home .clario-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  min-height: 74px;
+  z-index: 99999;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 3px 15px rgba(15, 23, 42, 0.08);
+}
+
+/* Prevent navbar from covering section headings */
+
+.clario-home section[id] {
+  scroll-margin-top: 85px;
+}
+/* =====================================================
+   HOME PAGE - HOVER & MOTION IMPROVEMENTS
+===================================================== */
+
+/* ---------- Navbar links: sliding underline ---------- */
+.clario-nav-links a {
+  position: relative;
+  padding: 6px 0;
+}
+
+.clario-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-500);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.clario-nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.clario-login-btn {
+  transition: color 0.2s ease;
+}
+
+.clario-login-btn:hover {
+  color: var(--primary-600);
+}
+
+/* ---------- Buttons: lift, shine sweep, press ---------- */
+.clario-register-btn,
+.clario-primary-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.clario-register-btn::after,
+.clario-primary-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.clario-register-btn:hover::after,
+.clario-primary-btn:hover::after {
+  left: 140%;
+}
+
+.clario-register-btn:hover,
+.clario-primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(58, 80, 107, 0.3);
+}
+
+.clario-register-btn:active,
+.clario-primary-btn:active,
+.clario-secondary-btn:active,
+.clario-cta-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.clario-primary-btn svg,
+.clario-cta-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.clario-primary-btn:hover svg,
+.clario-cta-btn:hover svg {
+  transform: translateX(5px);
+}
+
+.clario-secondary-btn:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-600);
+  color: var(--primary-600);
+  transform: translateY(-2px);
+}
+
+/* ---------- Hero: entrance animation and live visuals ---------- */
+@keyframes clario-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.clario-hero-badge,
+.clario-hero-content h1,
+.clario-hero-content > p,
+.clario-hero-buttons,
+.clario-hero-trust {
+  animation: clario-fade-up 0.7s ease both;
+}
+
+.clario-hero-content h1       { animation-delay: 0.1s; }
+.clario-hero-content > p      { animation-delay: 0.2s; }
+.clario-hero-buttons          { animation-delay: 0.3s; }
+.clario-hero-trust            { animation-delay: 0.4s; }
+
+.clario-dashboard-preview {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.clario-dashboard-preview:hover {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 40px 90px rgba(15, 23, 42, 0.22);
+}
+
+/* floating cards gently bob up and down */
+.floating-performance { animation: clario-float 4s ease-in-out infinite; }
+.floating-rating      { animation: clario-float 4s ease-in-out 1s infinite; }
+
+.mockup-stat,
+.mockup-activity-item {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mockup-stat:hover {
+  transform: translateY(-3px);
+  background: var(--primary-100);
+}
+
+.trust-check {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.trust-check:hover {
+  transform: translateY(-2px);
+  color: var(--neutral-800);
+}
+
+/* ---------- Statistics ---------- */
+.clario-stat-item {
+  transition: transform 0.25s ease;
+}
+
+.clario-stat-item:hover {
+  transform: translateY(-4px);
+}
+
+.clario-stat-item h2 {
+  transition: color 0.25s ease;
+}
+
+.clario-stat-item:hover h2 {
+  color: var(--accent-600);
+}
+
+/* ---------- Service cards ---------- */
+.clario-service-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* colored bar that grows along the top on hover */
+.clario-service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-600), var(--accent-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.clario-service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary-200);
+  box-shadow: 0 18px 40px rgba(58, 80, 107, 0.16);
+}
+
+.clario-service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.clario-service-icon,
+.why-icon,
+.clario-step-icon {
+  transition: transform 0.3s ease;
+}
+
+.clario-service-card:hover .clario-service-icon,
+.clario-why-card:hover .why-icon,
+.clario-step-card:hover .clario-step-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.clario-service-link svg {
+  transition: transform 0.25s ease;
+}
+
+.clario-service-card:hover .clario-service-link svg,
+.clario-service-link:hover svg {
+  transform: translateX(6px);
+}
+
+.clario-service-link:hover {
+  color: var(--accent-600);
+}
+
+/* ---------- Why choose / steps / testimonials ---------- */
+.clario-why-card,
+.clario-step-card,
+.clario-testimonial-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.clario-why-card:hover {
+  background: white;
+  border-color: var(--accent-500);
+  transform: translateY(-7px);
+  box-shadow: 0 16px 38px rgba(58, 80, 107, 0.14);
+}
+
+.clario-step-card:hover {
+  border-color: var(--accent-500);
+  transform: translateY(-7px);
+  box-shadow: 0 16px 38px rgba(58, 80, 107, 0.14);
+}
+
+.clario-step-number {
+  transition: color 0.3s ease;
+}
+
+.clario-step-card:hover .clario-step-number {
+  color: var(--accent-500);
+}
+
+.clario-testimonial-card:hover {
+  border-color: var(--primary-200);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 38px rgba(58, 80, 107, 0.14);
+}
+
+.testimonial-avatar {
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.clario-testimonial-card:hover .testimonial-avatar {
+  background: var(--primary-600);
+  color: white;
+  transform: scale(1.08);
+}
+
+/* ---------- Call to action ---------- */
+.clario-cta-btn:hover {
+  background: var(--accent-400);
+  color: var(--primary-900);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(11, 19, 43, 0.25);
+}
+
+.cta-decoration {
+  animation: clario-spin 30s linear infinite;
+}
+
+@keyframes clario-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Footer ---------- */
+.clario-footer-links a {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.clario-footer-links a:hover {
+  color: var(--accent-400);
+  transform: translateX(5px);
+}
+
+.footer-clario-logo {
+  transition: opacity 0.25s ease;
+}
+
+.footer-clario-logo:hover {
+  opacity: 0.85;
+}
+
+/* ---------- Keyboard focus (accessibility) ---------- */
+.clario-home a:focus-visible,
+.clario-home button:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Scroll reveal (used with the small JS snippet below) ---------- */
+.clario-home .reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.7s ease, translate 0.7s ease;
+}
+
+.clario-home .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .clario-home *,
+  .clario-home *::before,
+  .clario-home *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .clario-home .reveal {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
