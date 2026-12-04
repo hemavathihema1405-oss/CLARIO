@@ -16,6 +16,8 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ["customer", "admin"], default: "customer" },
     passwordChangedAt: { type: Date },
+    resetTokenHash: { type: String, select: false },
+resetTokenExpires: { type: Date, select: false },
   },
   { timestamps: true, toJSON: { transform: makeTransform() } }
 );

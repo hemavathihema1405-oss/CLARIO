@@ -603,7 +603,83 @@ async function main() {
   }
 
   // ------------------------------------------------------------------
-  section("11. Clean up the test accounts");
+  section("11. Forgot / reset password");
+  const forgot = (mail) => call("POST", "/auth/forgot-password", { body: { email: mail } });
+  const resetCall = (token, body) => call("POST", `/auth/reset-password/${token}`, { body });
+  const NEW_PASSWORD = "NewPass456";
+
+  const forgotUnknown = await forgot(`nobody-${random()}@example.com`);
+  check(
+    "Forgot password for an unknown email gives the standard answer (200)",
+    forgotUnknown.status === 200 && forgotUnknown.data?.message?.startsWith("If an account exists"),
+    `status ${forgotUnknown.status}`
+  );
+
+  const forgotKnown = await forgot(emailB);
+  check(
+    "A registered email gets the SAME answer (nobody can find out who has an account)",
+    forgotKnown.status === 200 && forgotKnown.data?.message === forgotUnknown.data?.message,
+    `status ${forgotKnown.status}`
+  );
+
+  check("Invalid email format is rejected (400)", (await forgot("not-an-email")).status === 400);
+
+  const forgotAdmin = await forgot(ADMIN_EMAIL);
+  check(
+    "The admin email gets the standard answer and no reset token (admins are excluded)",
+    forgotAdmin.status === 200 && forgotAdmin.data?.message === forgotUnknown.data?.message && !forgotAdmin.data?.devResetToken
+  );
+
+  const madeUp = "a".repeat(64);
+  check("A made-up reset link is refused (400)", (await call("GET", `/auth/reset-password/${madeUp}`)).status === 400);
+  check("A malformed reset link is refused (400)", (await call("GET", "/auth/reset-password/not-a-token")).status === 400);
+  check(
+    "Resetting with a made-up token is refused (400)",
+    (await resetCall(madeUp, { password: NEW_PASSWORD, confirmPassword: NEW_PASSWORD })).status === 400
+  );
+
+  const resetToken = forgotKnown.data?.devResetToken;
+  if (!resetToken) {
+    console.log("  SKIP  Full reset flow. Start the backend with EXPOSE_RESET_TOKEN=true in .env to test it.");
+  } else {
+    check("A fresh reset link is accepted (200)", (await call("GET", `/auth/reset-password/${resetToken}`)).status === 200);
+
+    const askedAgain = await forgot(emailB);
+    check(
+      "Asking again within a minute does not replace the first link",
+      !askedAgain.data?.devResetToken && (await call("GET", `/auth/reset-password/${resetToken}`)).status === 200
+    );
+
+    check("Too-short new password is refused (400)", (await resetCall(resetToken, { password: "abc", confirmPassword: "abc" })).status === 400);
+    check(
+      "Mismatched passwords are refused (400)",
+      (await resetCall(resetToken, { password: NEW_PASSWORD, confirmPassword: "Different789" })).status === 400
+    );
+
+    const resetDone = await resetCall(resetToken, { password: NEW_PASSWORD, confirmPassword: NEW_PASSWORD });
+    check("A valid reset changes the password (200)", resetDone.status === 200, `status ${resetDone.status}`);
+
+    check("The same link cannot be used twice (400)", (await resetCall(resetToken, { password: "Another789", confirmPassword: "Another789" })).status === 400);
+    check("The used link is no longer valid (400)", (await call("GET", `/auth/reset-password/${resetToken}`)).status === 400);
+
+    const oldLogin = await call("POST", "/auth/login", { body: { email: emailB, password } });
+    check("The OLD password no longer works (401)", oldLogin.status === 401, `status ${oldLogin.status}`);
+
+    const newLogin = await call("POST", "/auth/login", { body: { email: emailB, password: NEW_PASSWORD } });
+    check("The NEW password works (200)", newLogin.status === 200 && Boolean(newLogin.data?.token), `status ${newLogin.status}`);
+
+    const oldSession = await call("GET", "/auth/me", { token: tokenB });
+    check("A login from before the reset is signed out (401)", oldSession.status === 401, `status ${oldSession.status}`);
+
+    const notes = await call("GET", "/notifications", { token: newLogin.data?.token });
+    check(
+      "The customer is told their password was changed",
+      JSON.stringify(notes.data || {}).includes("Password Changed")
+    );
+  }
+
+  // ------------------------------------------------------------------
+  section("12. Clean up the test accounts");
   for (const email of [emailA, emailB, emailC]) {
     const list = await call("GET", `/users?search=${encodeURIComponent(email)}`, { token: tokenAdmin });
     const user = list.data?.customers?.find((c) => c.email === email);

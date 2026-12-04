@@ -173,6 +173,10 @@ function Login() {
               </div>
 
             </div>
+            <div className="auth-link-row">
+  <Link to="/forgot-password">Forgot password?</Link>
+</div>
+
 
 
             {error && <p className="auth-error">{error}</p>}

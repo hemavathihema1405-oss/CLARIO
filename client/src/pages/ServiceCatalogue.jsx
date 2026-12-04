@@ -6,6 +6,24 @@ import { ServiceIcon, requestPath } from "../utils/serviceIcons";
 import { services as servicesApi } from "../api/client";
 import "../styles/PublicServices.css";
 
+const SERVICE_IMAGES = {
+  "web-development": "/images/services/web-development.jpg",
+  "it-support-and-maintenance":
+    "/images/services/technical-support.jpg",
+  "ui-ux-design": "/images/services/ui-ux-design.jpg",
+  "digital-marketing": "/images/services/digital-marketing.jpg",
+  "mobile-app-development": "/images/services/mobile-app-development.jpg",
+  "technical-support": "/images/services/technical-support.jpg",
+  "cloud-services": "/images/services/cloud-services.jpg",
+  "graphic-design": "/images/services/graphic-design.jpg",
+  "seo-optimization": "/images/services/seo-optimization.jpg",
+
+"software-development": "/images/services/software-development.jpg",
+
+"data-analytics": "/images/services/data-analysis.jpg",
+
+"cybersecurity-services": "/images/services/cybersecurity.jpg",
+};
 // "Explore Services": the service cards. Public, no login needed.
 function ServiceCatalogue() {
   const navigate = useNavigate();
@@ -66,6 +84,16 @@ function ServiceCatalogue() {
         <div className="pub-grid">
           {filteredServices.map((service) => (
             <article className="pub-card" key={service.id}>
+            <div className="pub-card-image">
+  <img
+    src={SERVICE_IMAGES[service.slug]}
+    alt={service.name}
+    loading="lazy"
+    onError={(e) => {
+      e.currentTarget.style.display = "none";
+    }}
+  />
+</div>
               <div className="pub-card-top">
                 <span className="pub-card-icon">
                   <ServiceIcon name={service.icon} />

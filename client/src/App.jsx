@@ -28,7 +28,8 @@ import ServiceDetails from "./pages/ServiceDetails";
 import AdminReports from "./pages/AdminReports";
 import { auth, getToken, clearSession } from "./api/client";
 import { safeRedirect, withRedirect } from "./utils/redirect";
-
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 // Automatically scroll to the top when navigating between pages
 function ScrollToTop() {
@@ -310,6 +311,8 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
+<Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* UNKNOWN URL */}
 

@@ -81,7 +81,17 @@ export const auth = {
     const data = await request("/auth/login", { method: "POST", body: { email, password, role } });
     saveSession(data.token, data.user);
     return data.user;
+
   },
+  forgotPassword: (email) =>
+  request("/auth/forgot-password", { method: "POST", body: { email } }),
+checkResetToken: (token) =>
+  request(`/auth/reset-password/${encodeURIComponent(token)}`),
+resetPassword: (token, password, confirmPassword) =>
+  request(`/auth/reset-password/${encodeURIComponent(token)}`, {
+    method: "POST",
+    body: { password, confirmPassword },
+  }),
   async register({ name, email, phone, password, confirmPassword }) {
     return request("/auth/register", {
       method: "POST",

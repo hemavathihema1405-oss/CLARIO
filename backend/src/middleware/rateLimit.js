@@ -29,3 +29,10 @@ export const createRequestLimiter = rateLimit({
   legacyHeaders: false,
   handler: handler("You are submitting requests too quickly. Please wait a few minutes."),
 });
+export const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: handler("Too many password reset attempts. Please try again in 15 minutes."),
+});

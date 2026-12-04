@@ -31,4 +31,14 @@ export const env = {
   uploadDir: process.env.UPLOAD_DIR || "uploads",
   // Set TRUST_PROXY=1 only when running behind a reverse proxy (Nginx, Render, Railway...)
   trustProxy: process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : false,
+  smtp: {
+  host: process.env.SMTP_HOST || "",
+  port: Number(process.env.SMTP_PORT) || 587,
+  user: process.env.SMTP_USER || "",
+  pass: process.env.SMTP_PASS || "",
+  from: process.env.MAIL_FROM || process.env.SMTP_USER || "Clario <no-reply@clario.local>",
+},
+resetTokenMinutes: Number(process.env.RESET_TOKEN_MINUTES) || 30,
+// only for the security-check script, never works in production
+exposeResetToken: process.env.EXPOSE_RESET_TOKEN === "true" && nodeEnv !== "production",
 };
