@@ -31,6 +31,7 @@ import { safeRedirect, withRedirect } from "./utils/redirect";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 
+
 // Automatically scroll to the top when navigating between pages
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -313,6 +314,22 @@ function App() {
         />
         <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
 <Route path="/reset-password/:token" element={<ResetPassword />} />
+<Route
+  path="/admin/requests"
+  element={<ProtectedRoute allowedRole="admin"><AdminDashboard view="requests" /></ProtectedRoute>}
+/>
+<Route
+  path="/admin/registered-customers"
+  element={<ProtectedRoute allowedRole="admin"><AdminDashboard view="customers" /></ProtectedRoute>}
+/>
+<Route
+  path="/admin/complaints"
+  element={<ProtectedRoute allowedRole="admin"><AdminDashboard view="complaints" /></ProtectedRoute>}
+/>
+<Route
+  path="/admin/feedback"
+  element={<ProtectedRoute allowedRole="admin"><AdminDashboard view="feedback" /></ProtectedRoute>}
+/>
 
         {/* UNKNOWN URL */}
 

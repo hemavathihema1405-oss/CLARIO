@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import "../styles/SupportManagement.css";
 import { support as supportApi } from "../api/client";
-
+import AdminLayout from "../components/AdminLayout";
 function SupportManagement() {
   const [messages, setMessages] = useState([]);
 
@@ -89,12 +89,10 @@ function SupportManagement() {
   ).length;
 
   return (
+    <AdminLayout>
     <div className="support-admin-page">
       <header className="support-admin-header">
-        <Link to="/admin" className="support-back-link">
-          <ArrowLeft size={19} />
-          Back to Dashboard
-        </Link>
+        
 
         <div className="support-admin-title">
           <div className="support-admin-icon">
@@ -288,6 +286,7 @@ function SupportManagement() {
         )}
       </main>
     </div>
+    </AdminLayout>
   );
 }
 

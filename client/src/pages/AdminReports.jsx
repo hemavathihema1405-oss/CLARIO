@@ -32,6 +32,7 @@ import {
   feedback as feedbackApi,
   users as usersApi,
 } from "../api/client";
+import AdminLayout from "../components/AdminLayout";
 
 function AdminReports() {
   const [requests, setRequests] = useState([]);
@@ -167,17 +168,14 @@ useEffect(() => {
   };
 
   return (
+    <AdminLayout>
     <div className="admin-reports-page">
 
       {/* HEADER */}
       <div className="reports-header">
 
         <div>
-          <Link to="/admin" className="reports-back">
-            <ArrowLeft size={17} />
-            Back to Admin Dashboard
-          </Link>
-
+        
           <h1>Reports & Analytics</h1>
 
           <p>
@@ -418,6 +416,7 @@ useEffect(() => {
       </footer>
 
     </div>
+    </AdminLayout>
   );
 }
 

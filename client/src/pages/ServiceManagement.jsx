@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import "../styles/ServiceManagement.css";
 import { services as servicesApi } from "../api/client";
-
+import AdminLayout from "../components/AdminLayout";
 
 // value saved on the service -> name shown in the list (the pages draw the matching icon)
 const ICON_OPTIONS = [
@@ -171,13 +171,11 @@ const toggleStatus = async (id) => {
 };
   
   return (
+    <AdminLayout>
     <div className="service-management-page">
       <div className="service-management-header">
         <div>
-          <Link to="/admin" className="service-back-link">
-            <ArrowLeft size={17} /> Back to Dashboard
-          </Link>
-
+        
           <h1>Service Catalogue</h1>
           <p>Manage the services offered by Clario.</p>
         </div>
@@ -417,6 +415,7 @@ const toggleStatus = async (id) => {
         </div>
       )}
     </div>
+    </AdminLayout>
   );
 }
 

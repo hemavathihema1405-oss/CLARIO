@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import "../styles/Complaints.css";
+import CustomerLayout from "../components/CustomerLayout";
 import { useEffect} from "react";
 import { complaints as complaintsApi, auth } from "../api/client";
 
@@ -135,64 +136,7 @@ function Complaints() {
   ).length;
 
   return (
-    <div className="complaint-layout">
-
-      {/* SIDEBAR */}
-      <aside className="complaint-sidebar">
-
-        <Link to="/" className="complaint-logo">
-          <div className="complaint-logo-icon">
-            <Headset size={23} />
-          </div>
-          <span>Clario</span>
-        </Link>
-
-        <p className="complaint-menu-title">CUSTOMER MENU</p>
-
-        <nav className="complaint-nav">
-
-          <Link to="/dashboard" className="complaint-nav-link">
-            <LayoutDashboard size={19} />
-            Dashboard
-          </Link>
-
-          <Link to="/requests" className="complaint-nav-link">
-            <FileText size={19} />
-            My Requests
-          </Link>
-
-          <Link
-            to="/complaints"
-            className="complaint-nav-link active"
-          >
-            <MessageSquare size={19} />
-            Complaints
-          </Link>
-
-        </nav>
-
-        <div className="complaint-sidebar-bottom">
-
-          <div className="complaint-help-card">
-            <Headset size={24} />
-            <h4>Need Assistance?</h4>
-            <p>Submit your concerns and track their progress.</p>
-          </div>
-
-          <button
-            className="complaint-logout"
-            onClick={handleLogout}
-          >
-            <LogOut size={19} />
-            Logout
-          </button>
-
-        </div>
-
-      </aside>
-
-      {/* MAIN CONTENT */}
-      <main className="complaint-main">
+    <CustomerLayout>
 
         {/* HEADER */}
         <header className="complaint-header">
@@ -473,9 +417,7 @@ function Complaints() {
           © 2026 Clario. All rights reserved.
         </footer>
 
-      </main>
-
-    </div>
+      </CustomerLayout>
   );
 }
 

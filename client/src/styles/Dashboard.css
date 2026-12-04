@@ -638,3 +638,64 @@
     width: calc(100% - 220px);
   }
 }
+/* =====================================================
+   SAME HEADING AND LAYOUT ON EVERY CUSTOMER PAGE
+===================================================== */
+
+/* Page titles: one size */
+.dashboard-main .dashboard-header h1,
+.dashboard-main .history-header h1,
+.dashboard-main .profile-header h1,
+.dashboard-main .requests-title h1,
+.dashboard-main .notification-header h1,
+.dashboard-main .complaint-header h2,
+.dashboard-main .feedback-header h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: var(--primary-900);
+}
+
+/* Sub-titles: one size */
+.dashboard-main .dashboard-header p,
+.dashboard-main .history-header p,
+.dashboard-main .profile-header p,
+.dashboard-main .requests-title p,
+.dashboard-main .notification-header p,
+.dashboard-main .complaint-header p,
+.dashboard-main .feedback-header p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+/* Same space under every page header */
+.dashboard-main .dashboard-header,
+.dashboard-main .history-header,
+.dashboard-main .profile-header,
+.dashboard-main .requests-title,
+.dashboard-main .notification-header,
+.dashboard-main .complaint-header,
+.dashboard-main .feedback-header {
+  margin-bottom: 30px;
+}
+
+/* Requests and Support: full width, no page background of their own */
+.dashboard-main .requests-page,
+.dashboard-main .support-page {
+  min-height: auto;
+  background: transparent;
+}
+
+.dashboard-main .requests-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-main .support-page > * {
+  margin-left: 0;
+  margin-right: 0;
+}

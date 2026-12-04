@@ -1015,3 +1015,28 @@
     height: 180px;
   }
 }
+/* Public service pages shown inside the customer sidebar layout */
+.pub-in-portal {
+  min-height: auto;
+  background: transparent;
+  overflow: visible;
+}
+
+.pub-in-portal .pub-hero {
+  padding: 60px 6%;
+  border-radius: var(--radius-lg);
+}
+
+.pub-in-portal .pub-hero-small {
+  padding: 44px 6%;
+}
+
+.pub-in-portal .pub-section {
+  max-width: none;
+  padding: 40px 0;
+}
+
+.pub-in-portal .pub-detail-wrap {
+  max-width: 960px;
+  margin: 0;
+}

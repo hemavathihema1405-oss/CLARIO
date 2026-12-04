@@ -25,7 +25,7 @@
   background: var(--notification-bg);
   color: var(--notification-text);
   font-family: inherit;
-  overflow-x: hidden;
+  overflow-x: clip;
   box-sizing: border-box;
 }
 
@@ -865,4 +865,37 @@
     transition-duration: 0.01ms !important;
   }
 
+}
+:root {
+  --notification-navy: var(--primary-900);
+  --notification-dark: var(--primary-800);
+  --notification-blue: var(--primary-600);
+  --notification-accent: var(--accent-500);
+  --notification-bg: var(--neutral-50);
+  --notification-white: var(--neutral-0);
+  --notification-border: var(--neutral-200);
+  --notification-text: var(--neutral-800);
+  --notification-muted: var(--neutral-500);
+  --notification-hover-shadow: 0 15px 40px rgba(15, 23, 42, 0.09);
+}
+/* The page now sits inside CustomerLayout / AdminLayout, so it defines its own colours */
+.notification-page {
+  --notification-navy: #0B132B;
+  --notification-dark: #1C2541;
+  --notification-blue: #3A506B;
+  --notification-accent: #5BC0BE;
+
+  --notification-bg: #f5f7fb;
+  --notification-white: #ffffff;
+  --notification-border: #e5eaf1;
+  --notification-text: #1c2541;
+  --notification-muted: #718096;
+
+  color: var(--notification-text);
+}
+
+.notification-page *,
+.notification-page *::before,
+.notification-page *::after {
+  box-sizing: border-box;
 }

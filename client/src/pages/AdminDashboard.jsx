@@ -56,8 +56,18 @@ function getAdminUser() {
 ===================================== */
 
 import AdminRequestModal from "../components/AdminRequestModal";
+import AdminLayout from "../components/AdminLayout";
 
-function AdminDashboard() {
+// This one component serves five admin pages. The route decides which one with the "view" prop.
+const PAGE_TITLES = {
+  overview: ["Admin Dashboard", "Monitor and manage your service operations."],
+  requests: ["Manage Requests", "Review, approve and track customer service requests."],
+  customers: ["Registered Customers", "See every customer registered on Clario."],
+  complaints: ["Customer Complaints", "Review and resolve customer complaints."],
+  feedback: ["Customer Feedback", "See the ratings and comments from your customers."],
+};
+
+function AdminDashboard({ view = "overview" }) {
   const navigate = useNavigate();
 
   // ADMIN DETAILS
@@ -326,109 +336,7 @@ function AdminDashboard() {
 
   return (
 
-    <div className="admin-layout">
-
-      {/* SIDEBAR */}
-
-      <aside className="admin-sidebar">
-
-        <Link to="/" className="admin-logo">
-
-          <div className="admin-logo-icon">
-            <Headset size={23} />
-          </div>
-
-          <span>Clario</span>
-
-        </Link>
-
-
-        <p className="admin-menu-title">
-          ADMIN MENU
-        </p>
-
-
-        <nav className="admin-nav">
-
-          <a href="#admin-overview" className="admin-nav-link active">
-            <LayoutDashboard size={19} />
-            Dashboard
-          </a>
-
-          <a href="#admin-requests" className="admin-nav-link">
-            <FileText size={19} />
-            Manage Requests
-          </a>
-
-          <a href="#admin-customers" className="admin-nav-link">
-            <Users size={19} />
-            Customers
-          </a>
-
-          <Link to="/admin/reports" className="admin-nav-link">
-            <BarChart3 size={19} />
-            Reports & Analytics
-          </Link>
-
-          <Link to="/admin/customers" className="admin-nav-link">
-            <Users size={19} />
-            Manage Customers
-          </Link>
-
-          <Link to="/admin/services" className="admin-nav-link">
-            <Wrench size={19} />
-            Manage Services
-          </Link>
-
-          <a href="#admin-complaints" className="admin-nav-link">
-            <MessageSquare size={19} />
-            Complaints
-          </a>
-
-          <a href="#admin-feedback" className="admin-nav-link">
-            <Star size={19} />
-            Feedback
-          </a>
-
-          <Link to="/admin/support" className="admin-nav-link">
-            <Headset size={19} />
-            Customer Support
-          </Link>
-
-        </nav>
-
-
-        <div className="admin-sidebar-bottom">
-
-          <div className="admin-help-card">
-
-            <Headset size={23} />
-
-            <h4>Clario Support</h4>
-
-            <p>
-              Manage your customer service efficiently.
-            </p>
-
-          </div>
-
-
-          <button
-            className="admin-logout"
-            onClick={handleLogout}
-          >
-            <LogOut size={19} />
-            Logout
-          </button>
-
-        </div>
-
-      </aside>
-
-
-      {/* MAIN CONTENT */}
-
-      <main className="admin-main" id="admin-overview">
+    <AdminLayout>
 
 
         {/* TOPBAR */}
@@ -442,11 +350,9 @@ function AdminDashboard() {
             </button>
 
             <div>
-              <h2>Admin Dashboard</h2>
+              <h2>{PAGE_TITLES[view][0]}</h2>
 
-              <p>
-                Monitor and manage your service operations.
-              </p>
+              <p>{PAGE_TITLES[view][1]}</p>
             </div>
 
           </div>
@@ -491,6 +397,7 @@ function AdminDashboard() {
 
         {/* WELCOME SECTION */}
 
+        {view === "overview" && (
         <section className="admin-welcome">
 
           <div>
@@ -512,10 +419,12 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {/* STATISTICS */}
 
+        {view === "overview" && (
         <section className="admin-stats">
 
           <div className="admin-stat-card">
@@ -622,10 +531,12 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {/* ANALYTICS */}
 
+        {view === "overview" && (
         <section className="admin-charts" id="admin-analytics">
 
 
@@ -780,10 +691,12 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {/* MANAGE SERVICE REQUESTS */}
 
+        {view === "requests" && (
         <section className="admin-table-card" id="admin-requests">
 
           <div className="admin-table-heading">
@@ -937,6 +850,7 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {managed && (
@@ -949,6 +863,7 @@ function AdminDashboard() {
 
         {/* REGISTERED CUSTOMERS */}
 
+        {view === "customers" && (
         <section className="admin-table-card" id="admin-customers">
 
           <div className="admin-table-heading">
@@ -1035,10 +950,12 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {/* MANAGE CUSTOMER COMPLAINTS */}
 
+        {view === "complaints" && (
         <section className="admin-table-card" id="admin-complaints">
 
           <div className="admin-table-heading">
@@ -1225,10 +1142,12 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {/* CUSTOMER FEEDBACK */}
 
+        {view === "feedback" && (
         <section className="admin-table-card" id="admin-feedback">
 
           <div className="admin-table-heading">
@@ -1392,6 +1311,7 @@ function AdminDashboard() {
           </div>
 
         </section>
+        )}
 
 
         {/* FOOTER */}
@@ -1407,9 +1327,7 @@ function AdminDashboard() {
         </footer>
 
 
-      </main>
-
-    </div>
+    </AdminLayout>
 
   );
 }

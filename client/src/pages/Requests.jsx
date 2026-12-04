@@ -17,6 +17,7 @@ import {
 
 import { services as servicesApi, requests as requestsApi } from "../api/client";
 import "../styles/Requests.css";
+import CustomerLayout from "../components/CustomerLayout";
 
 // Created when the form opens and sent with the request. If the same form is sent twice
 // (double click, slow network), the server returns the first request instead of making a second one.
@@ -228,34 +229,9 @@ function Requests() {
   };
 
   return (
+    <CustomerLayout>
     <div className="requests-page">
-      <header className="requests-header">
-        <Link to="/dashboard" className="requests-logo">
-          <div className="requests-logo-icon">
-            <Headset size={22} />
-          </div>
-          Clario
-        </Link>
-
-        <nav>
-          <Link to="/dashboard">
-            <LayoutDashboard size={17} />
-            Dashboard
-          </Link>
-
-          <Link to="/requests" className="active">
-            <FileText size={17} />
-            My Requests
-          </Link>
-        </nav>
-
-        <Link to="/dashboard" className="back-dashboard">
-          <ArrowLeft size={17} />
-          Dashboard
-        </Link>
-      </header>
-
-      <main className="requests-container">
+      <div className="requests-container">
         <div className="requests-title">
           <div>
             <span className="requests-label">
@@ -661,8 +637,9 @@ function Requests() {
         <footer className="requests-footer">
           © 2026 Clario. All rights reserved.
         </footer>
-      </main>
+      </div>
     </div>
+    </CustomerLayout>
   );
 }
 

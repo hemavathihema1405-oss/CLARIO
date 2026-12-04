@@ -220,11 +220,11 @@ function Home() {
               <Link to="/register" className="clario-primary-btn">
                 Get Started <ArrowRight size={18} />
               </Link>
+              <Link to="/services" className="clario-secondary-btn">
+  Explore Services
+</Link>
 
-              <a href="#services" className="clario-secondary-btn">
-                Explore Services
-              </a>
-
+              
             </div>
 
             <div className="clario-hero-trust">

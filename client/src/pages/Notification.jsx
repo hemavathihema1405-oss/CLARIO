@@ -17,9 +17,10 @@ import {
   BarChart3,
   Headset,
 } from "lucide-react";
-
-import { Link, useNavigate } from "react-router-dom";
 import "../styles/Notification.css";
+import { Link, useNavigate } from "react-router-dom";
+import CustomerLayout from "../components/CustomerLayout";
+import AdminLayout from "../components/AdminLayout";
 
 import { notifications as notificationsApi, auth } from "../api/client";
 
@@ -119,109 +120,12 @@ function Notifications() {
     return <Bell size={21} />;
   };
 
+  // admins get the admin sidebar, customers the customer sidebar
+  const Shell = isAdmin ? AdminLayout : CustomerLayout;
+
   return (
-    <div className="notification-layout">
-
-      {/* SIDEBAR */}
-
-      <aside className="notification-sidebar">
-
-        <div className="notification-brand">
-          <Bell size={25} />
-          <h2>Clario</h2>
-        </div>
-
-        <p className="notification-menu-title">MENU</p>
-
-        {isAdmin ? (
-          <>
-            <Link to="/admin">
-              <LayoutDashboard size={19} />
-              Dashboard
-            </Link>
-
-            <Link to="/admin/customers">
-              <Users size={19} />
-              Customers
-            </Link>
-
-            <Link to="/admin/services">
-              <Wrench size={19} />
-              Services
-            </Link>
-
-            <Link to="/admin/support">
-              <Headset size={19} />
-              Support
-            </Link>
-
-            <Link to="/admin/reports">
-              <BarChart3 size={19} />
-              Reports
-            </Link>
-
-            <Link
-              to="/admin/notifications"
-              className="active"
-            >
-              <Bell size={19} />
-              Notifications
-
-              {unreadCount > 0 && (
-                <span className="notification-count">
-                  {unreadCount}
-                </span>
-              )}
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link to="/dashboard">
-              <LayoutDashboard size={19} />
-              Dashboard
-            </Link>
-
-            <Link to="/requests">
-              <FileText size={19} />
-              My Requests
-            </Link>
-
-            <Link to="/complaints">
-              <MessageSquare size={19} />
-              Complaints
-            </Link>
-
-            <Link to="/feedback">
-              <Star size={19} />
-              Feedback
-            </Link>
-
-            <Link to="/notifications" className="active">
-              <Bell size={19} />
-              Notifications
-
-              {unreadCount > 0 && (
-                <span className="notification-count">
-                  {unreadCount}
-                </span>
-              )}
-            </Link>
-          </>
-        )}
-
-        <button
-          className="notification-logout"
-          onClick={handleLogout}
-        >
-          <LogOut size={19} />
-          Logout
-        </button>
-
-      </aside>
-
-      {/* MAIN CONTENT */}
-
-      <main className="notification-main">
+     <div className="notification-page">
+    <Shell>
 
         <header className="notification-header">
 
@@ -394,9 +298,8 @@ function Notifications() {
 
         </section>
 
-      </main>
-
-    </div>
+      </Shell>
+      </div>
   );
 }
 

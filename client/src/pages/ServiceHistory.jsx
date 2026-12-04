@@ -15,12 +15,16 @@ import {
 
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/ServiceHistory.css";
+import CustomerLayout from "../components/CustomerLayout";
 import { useEffect} from "react";
 import { requests as requestsApi, auth } from "../api/client";
 
 function ServiceHistory() {
 
   const navigate = useNavigate();
+  const currentUser = JSON.parse(
+  localStorage.getItem("clarioCurrentUser") || "null"
+);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [history, setHistory] = useState([]);
@@ -54,6 +58,7 @@ function ServiceHistory() {
     auth.logout();
     navigate("/login");
   };
+  
 
   const getStatusIcon = (status) => {
     if (status === "Completed") {
@@ -67,62 +72,7 @@ function ServiceHistory() {
     return <AlertCircle size={15} />;
   };
   return (
-    <div className="history-layout">
-
-      {/* SIDEBAR */}
-
-      <aside className="history-sidebar">
-
-        <div className="history-brand">
-          <History size={25} />
-          <h2>Clario</h2>
-        </div>
-
-        <p className="history-menu-title">MENU</p>
-
-        <Link to="/dashboard">
-          <LayoutDashboard size={19} />
-          Dashboard
-        </Link>
-
-        <Link to="/requests">
-          <FileText size={19} />
-          My Requests
-        </Link>
-
-        <Link to="/complaints">
-          <MessageSquare size={19} />
-          Complaints
-        </Link>
-
-        <Link to="/feedback">
-          <Star size={19} />
-          Feedback
-        </Link>
-
-        <Link to="/notifications">
-          <Bell size={19} />
-          Notifications
-        </Link>
-
-        <Link to="/service-history" className="active">
-          <History size={19} />
-          Service History
-        </Link>
-
-        <button
-          className="history-logout"
-          onClick={handleLogout}
-        >
-          <LogOut size={19} />
-          Logout
-        </button>
-
-      </aside>
-
-      {/* MAIN CONTENT */}
-
-      <main className="history-main">
+    <CustomerLayout>
 
         <header className="history-header">
 
@@ -269,9 +219,7 @@ function ServiceHistory() {
 
         </section>
 
-      </main>
-
-    </div>
+      </CustomerLayout>
   );
 }
 

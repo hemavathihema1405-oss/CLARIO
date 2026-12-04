@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import "../styles/Support.css";
+import CustomerLayout from "../components/CustomerLayout";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { support as supportApi } from "../api/client";
@@ -126,33 +127,8 @@ const deleteMessage = async (id) => {
   };
 
   return (
+    <CustomerLayout>
     <div className="support-page">
-
-      {/* HEADER */}
-
-      <header className="support-header">
-
-        <div className="support-brand">
-          <Headset size={28} />
-          <h2>Clario</h2>
-        </div>
-        <Link to="/dashboard" className="support-back-btn">
-    <ArrowLeft size={16} />
-    Back to Dashboard
-  </Link>
-
-        <div className="support-header-user">
-          <div className="support-avatar">
-            {(currentUser?.name || "C").charAt(0).toUpperCase()}
-          </div>
-
-          <div>
-            <strong>{currentUser?.name || "Customer"}</strong>
-            <small>Customer</small>
-          </div>
-        </div>
-
-      </header>
 
       {/* HERO */}
 
@@ -449,6 +425,7 @@ const deleteMessage = async (id) => {
       </footer>
 
     </div>
+    </CustomerLayout>
   );
 }
 

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Compass, ClipboardList, BadgeCheck, LineChart, ArrowLeft } from "lucide-react";
-import PublicHeader from "../components/PublicHeader";
+import { ArrowRight, Compass, ClipboardList, BadgeCheck, LineChart } from "lucide-react";
+import PublicShell from "../components/PublicShell";
 import { services as servicesApi } from "../api/client";
-import "../styles/PublicServices.css";
 
 const STEPS = [
   { icon: Compass, title: "Explore", text: "Browse our services and read what each one includes." },
@@ -23,12 +22,7 @@ function ServicesIntro() {
   const categories = [...new Set(services.map((service) => service.category))];
 
   return (
-    <div className="pub-page">
-      <PublicHeader />
-      <Link to="/" className="pub-home-link">
-  <ArrowLeft size={18} />
-  <span>Back to Home</span>
-</Link>
+    <PublicShell>
 
       <section className="pub-hero">
         <span className="pub-eyebrow">OUR SERVICES</span>
@@ -77,9 +71,7 @@ function ServicesIntro() {
           ))}
         </div>
       </section>
-
-      <footer className="pub-footer">© 2026 Clario. All rights reserved.</footer>
-    </div>
+    </PublicShell>
   );
 }
 

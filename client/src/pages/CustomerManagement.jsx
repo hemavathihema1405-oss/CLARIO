@@ -13,6 +13,7 @@ import {
 
 import "../styles/CustomerManagement.css";
 import { users as usersApi } from "../api/client";
+import AdminLayout from "../components/AdminLayout";
 
 function CustomerManagement() {
   const [customers, setCustomers] = useState([]);
@@ -59,16 +60,13 @@ function CustomerManagement() {
   });
 
   return (
+    <AdminLayout>
     <div className="customer-management-page">
 
       {/* HEADER */}
       <header className="customer-management-header">
 
-        <Link to="/admin" className="customer-back-link">
-          <ArrowLeft size={19} />
-          Back to Dashboard
-        </Link>
-
+    
         <div className="customer-page-title">
           <div className="customer-page-icon">
             <Users size={25} />
@@ -279,6 +277,7 @@ function CustomerManagement() {
       </main>
 
     </div>
+    </AdminLayout>
   );
 }
 

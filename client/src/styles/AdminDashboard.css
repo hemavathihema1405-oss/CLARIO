@@ -883,3 +883,83 @@
 /* "Review / Manage / View" button in the requests table */
 button.status-select { cursor: pointer; font-weight: 600; color: var(--primary-700); background: var(--neutral-0); border: 1px solid var(--primary-300); min-width: 86px; }
 button.status-select:hover { background: var(--primary-50); }
+
+/* Admin pages that now sit inside the shared sidebar layout */
+.admin-main > .admin-reports-page,
+.admin-main > .service-management-page {
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.admin-main > .customer-management-page,
+.admin-main > .support-admin-page {
+  min-height: auto;
+  padding-bottom: 0;
+  background: transparent;
+}
+
+/* the old "Back to Dashboard" links are not needed now that every page has the sidebar */
+.reports-back,
+.customer-back-link,
+.support-back-link,
+.service-back-link {
+  display: none;
+}
+/* =====================================================
+   SAME HEADING AND LAYOUT ON EVERY ADMIN PAGE
+===================================================== */
+
+/* 1. Page titles: one size everywhere */
+.admin-main .admin-topbar-left h2,
+.admin-main .reports-header h1,
+.admin-main .service-management-header h1,
+.admin-main .customer-page-title h1,
+.admin-main .support-admin-title h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--primary-900);
+}
+
+/* 2. Sub-titles: one size everywhere */
+.admin-main .admin-topbar-left p,
+.admin-main .reports-header p,
+.admin-main .service-management-header p,
+.admin-main .customer-page-title p,
+.admin-main .support-admin-title p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+/* 3. Page header: same space underneath, no white bar */
+.admin-main .admin-topbar,
+.admin-main .reports-header,
+.admin-main .service-management-header,
+.admin-main .customer-management-header,
+.admin-main .support-admin-header {
+  margin-bottom: 30px;
+}
+
+.admin-main .customer-management-header,
+.admin-main .support-admin-header {
+  padding: 0;
+  background: transparent;
+  border-bottom: 0;
+}
+
+/* these two pages had a header icon the others do not have */
+.admin-main .customer-page-icon,
+.admin-main .support-admin-icon {
+  display: none;
+}
+
+/* 4. Page content: full width and left aligned, not a centred narrow column */
+.admin-main .customer-management-content,
+.admin-main .support-admin-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}

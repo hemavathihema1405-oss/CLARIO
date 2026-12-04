@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock, IndianRupee, Target } from "lucide-react";
-import PublicHeader from "../components/PublicHeader";
+import PublicShell from "../components/PublicShell";
 import { ServiceIcon, requestPath } from "../utils/serviceIcons";
 import { services as servicesApi, getToken } from "../api/client";
-import "../styles/PublicServices.css";
 
 // One service in detail. Public, no login needed.
 function ServiceDetails() {
@@ -42,12 +41,7 @@ function ServiceDetails() {
   }
 
   return (
-    <div className="pub-page">
-      <PublicHeader />
-      <Link to="/" className="pub-home-link">
-      <ArrowLeft size={18} />
-      <span>Back to Home</span>
-    </Link>
+    <PublicShell>
 
       <main className="pub-section pub-detail-wrap">
         <Link to="/explore-services" className="pub-back">
@@ -124,9 +118,7 @@ function ServiceDetails() {
           </article>
         )}
       </main>
-
-      <footer className="pub-footer">© 2026 Clario. All rights reserved.</footer>
-    </div>
+    </PublicShell>
   );
 }
 

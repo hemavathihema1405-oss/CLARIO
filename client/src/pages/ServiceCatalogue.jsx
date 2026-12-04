@@ -1,29 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, Wrench, ArrowRight,ArrowLeft, Clock } from "lucide-react";
-import PublicHeader from "../components/PublicHeader";
+import { Search, Wrench, ArrowRight, Clock } from "lucide-react";
+import PublicShell from "../components/PublicShell";
 import { ServiceIcon, requestPath } from "../utils/serviceIcons";
 import { services as servicesApi } from "../api/client";
-import "../styles/PublicServices.css";
 
-const SERVICE_IMAGES = {
-  "web-development": "/images/services/web-development.jpg",
-  "it-support-and-maintenance":
-    "/images/services/technical-support.jpg",
-  "ui-ux-design": "/images/services/ui-ux-design.jpg",
-  "digital-marketing": "/images/services/digital-marketing.jpg",
-  "mobile-app-development": "/images/services/mobile-app-development.jpg",
-  "technical-support": "/images/services/technical-support.jpg",
-  "cloud-services": "/images/services/cloud-services.jpg",
-  "graphic-design": "/images/services/graphic-design.jpg",
-  "seo-optimization": "/images/services/seo-optimization.jpg",
-
-"software-development": "/images/services/software-development.jpg",
-
-"data-analytics": "/images/services/data-analysis.jpg",
-
-"cybersecurity-services": "/images/services/cybersecurity.jpg",
-};
 // "Explore Services": the service cards. Public, no login needed.
 function ServiceCatalogue() {
   const navigate = useNavigate();
@@ -50,12 +31,7 @@ function ServiceCatalogue() {
   );
 
   return (
-    <div className="pub-page">
-      <PublicHeader />
-      <Link to="/" className="pub-home-link">
-  <ArrowLeft size={18} />
-  <span>Back to Home</span>
-</Link>
+    <PublicShell>
 
       <section className="pub-hero pub-hero-small">
         <span className="pub-eyebrow">EXPLORE SERVICES</span>
@@ -84,16 +60,6 @@ function ServiceCatalogue() {
         <div className="pub-grid">
           {filteredServices.map((service) => (
             <article className="pub-card" key={service.id}>
-            <div className="pub-card-image">
-  <img
-    src={SERVICE_IMAGES[service.slug]}
-    alt={service.name}
-    loading="lazy"
-    onError={(e) => {
-      e.currentTarget.style.display = "none";
-    }}
-  />
-</div>
               <div className="pub-card-top">
                 <span className="pub-card-icon">
                   <ServiceIcon name={service.icon} />
@@ -141,9 +107,7 @@ function ServiceCatalogue() {
           </div>
         )}
       </main>
-
-      <footer className="pub-footer">© 2026 Clario. All rights reserved.</footer>
-    </div>
+    </PublicShell>
   );
 }
 

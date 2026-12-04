@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import "../styles/Feedback.css";
+import CustomerLayout from "../components/CustomerLayout";
 import { useEffect } from "react";
 import { feedback as feedbackApi, auth } from "../api/client";
 function Feedback() {
@@ -124,66 +125,7 @@ function Feedback() {
         ).toFixed(1)
       : "0.0";
   return (
-    <div className="feedback-layout">
-
-      {/* SIDEBAR */}
-      <aside className="feedback-sidebar">
-
-        <Link to="/" className="feedback-logo">
-          <div className="feedback-logo-icon">
-            <Headset size={23} />
-          </div>
-          <span>Clario</span>
-        </Link>
-
-        <p className="feedback-menu-title">CUSTOMER MENU</p>
-
-        <nav className="feedback-nav">
-
-          <Link to="/dashboard" className="feedback-nav-link">
-            <LayoutDashboard size={19} />
-            Dashboard
-          </Link>
-
-          <Link to="/requests" className="feedback-nav-link">
-            <FileText size={19} />
-            My Requests
-          </Link>
-
-          <Link to="/complaints" className="feedback-nav-link">
-            <MessageSquare size={19} />
-            Complaints
-          </Link>
-
-          <Link to="/feedback" className="feedback-nav-link active">
-            <Star size={19} />
-            Feedback
-          </Link>
-
-        </nav>
-
-        <div className="feedback-sidebar-bottom">
-
-          <div className="feedback-help-card">
-            <Award size={24} />
-            <h4>Your Opinion Matters</h4>
-            <p>Your feedback helps us improve our services.</p>
-          </div>
-
-          <button
-            className="feedback-logout"
-            onClick={handleLogout}
-          >
-            <LogOut size={19} />
-            Logout
-          </button>
-
-        </div>
-
-      </aside>
-
-      {/* MAIN CONTENT */}
-      <main className="feedback-main">
+    <CustomerLayout>
 
         {/* HEADER */}
         <header className="feedback-header">
@@ -444,9 +386,7 @@ function Feedback() {
           © 2026 Clario. All rights reserved.
         </footer>
 
-      </main>
-
-    </div>
+      </CustomerLayout>
   );
 }
 

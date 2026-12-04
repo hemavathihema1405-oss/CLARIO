@@ -21,6 +21,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 
 import "../styles/Dashboard.css";
+import CustomerLayout from "../components/CustomerLayout";
 import { useEffect } from "react";
 import { dashboard as dashboardApi, auth } from "../api/client";
 import RequestSections from "../components/RequestSections";
@@ -85,84 +86,7 @@ function Dashboard() {
     return status?.toLowerCase().replace(" ", "-") || "pending";
   };
     return (
-    <div className="dashboard-layout">
-
-      {/* SIDEBAR */}
-
-      <aside className="dashboard-sidebar">
-
-        <div className="dashboard-brand">
-          <Headset size={26} />
-          <h2>Clario</h2>
-        </div>
-
-        <p className="dashboard-menu-title">MENU</p>
-
-        <Link to="/dashboard" className="active">
-          <LayoutDashboard size={19} />
-          Dashboard
-        </Link>
-
-        <Link to="/requests">
-          <FileText size={19} />
-          My Requests
-        </Link>
-
-        <Link to="/explore-services">
-          <Wrench size={19} />
-          Service Catalogue
-        </Link>
-
-        <Link to="/complaints">
-          <MessageSquare size={19} />
-          Complaints
-        </Link>
-
-        <Link to="/feedback">
-          <Star size={19} />
-          Feedback
-        </Link>
-
-        <Link to="/notifications">
-          <Bell size={19} />
-          Notifications
-
-          {unreadNotifications > 0 && (
-            <span className="dashboard-notification-count">
-              {unreadNotifications}
-            </span>
-          )}
-        </Link>
-
-        <Link to="/service-history">
-          <History size={19} />
-          Service History
-        </Link>
-
-        <Link to="/profile">
-          <User size={19} />
-          My Profile
-        </Link>
-
-        <Link to="/support">
-          <Headset size={19} />
-          Customer Support
-        </Link>
-
-        <button
-          className="dashboard-logout"
-          onClick={handleLogout}
-        >
-          <LogOut size={19} />
-          Logout
-        </button>
-
-      </aside>
-
-
-      {/* MAIN CONTENT */}
-
-      <main className="dashboard-main">
+    <CustomerLayout>
 
         {/* HEADER */}
 
@@ -421,9 +345,7 @@ function Dashboard() {
           All rights reserved.
         </footer>
 
-      </main>
-
-    </div>
+      </CustomerLayout>
   );
 }
 
