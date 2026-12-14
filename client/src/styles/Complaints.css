@@ -189,6 +189,7 @@
 .complaint-banner h1 {
   font-size: 25px;
   margin: 12px 0;
+  color: white;
 }
 
 .complaint-banner p {
@@ -196,6 +197,7 @@
   opacity: 0.85;
   line-height: 1.7;
   max-width: 580px;
+  color: rgb(4, 1, 1);
 }
 
 .complaint-banner > svg {

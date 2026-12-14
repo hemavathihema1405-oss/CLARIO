@@ -9,7 +9,7 @@
 
 .dashboard-sidebar {
   width: 255px;
-  background: var(--neutral-800);
+  background: var(--neutral-700);
   color: white;
   padding: 28px 18px;
   display: flex;
@@ -81,7 +81,7 @@
 
 .dashboard-logout:hover {
   background: var(--neutral-700);
-  color: white;
+  color: rgb(242, 241, 241);
 }
 
 /* MAIN CONTENT */
@@ -196,6 +196,7 @@
 .dashboard-welcome h2 {
   font-size: 23px;
   margin: 0 0 12px;
+  color: white;
 }
 
 .dashboard-welcome p {
@@ -698,4 +699,49 @@
 .dashboard-main .support-page > * {
   margin-left: 0;
   margin-right: 0;
+}
+/* CLIENT SIDEBAR: neutral-700 background */
+.dashboard-layout .dashboard-sidebar {
+  background: var(--neutral-700) !important;
+  border-right: 0;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.10);
+}
+
+.dashboard-layout .dashboard-brand {
+  color: var(--accent-400);
+}
+
+.dashboard-layout .dashboard-brand h2 {
+  color: #fff;
+}
+
+/* the old grey was too dim on this background */
+.dashboard-layout .dashboard-menu-title {
+  color: var(--neutral-400);
+}
+
+.dashboard-layout .dashboard-sidebar a {
+  color: var(--neutral-300);
+}
+
+/* hover and active: soft teal tint, as before */
+.dashboard-layout .dashboard-sidebar a:hover,
+.dashboard-layout .dashboard-sidebar a.active {
+  background: rgba(91, 192, 190, 0.16) !important;
+  color: var(--accent-400) !important;
+}
+
+/* the old logout hover used neutral-700, the same as the background */
+.dashboard-layout .dashboard-logout {
+  color: var(--neutral-300);
+}
+
+.dashboard-layout .dashboard-logout:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+.dashboard-layout .dashboard-notification-count {
+  background: var(--accent-500);
+  color: var(--primary-700);
 }

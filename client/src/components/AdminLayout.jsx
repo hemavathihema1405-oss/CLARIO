@@ -66,11 +66,7 @@ export default function AdminLayout({ children }) {
 
         <div className="admin-sidebar-bottom">
 
-          <div className="admin-help-card">
-            <Headset size={23} />
-            <h4>Clario Support</h4>
-            <p>Manage your customer service efficiently.</p>
-          </div>
+          
 
           <button className="admin-logout" onClick={handleLogout}>
             <LogOut size={19} />

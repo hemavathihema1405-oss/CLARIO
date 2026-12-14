@@ -67,7 +67,7 @@ export default function CustomerLayout({ children, showBadge = true }) {
   return (
     <div className="dashboard-layout">
 
-      <aside className="dashboard-sidebar">
+      <aside className="dashboard-sidebar customer-sidebar">
 
         <Link to="/" className="dashboard-brand" style={{ textDecoration: "none" }}>
           <Headset size={26} />

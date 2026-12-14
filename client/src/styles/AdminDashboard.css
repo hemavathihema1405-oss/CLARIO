@@ -10,7 +10,7 @@
 
 .admin-sidebar {
   width: 250px;
-  background: var(--neutral-0);
+  background: var(--neutral-700);
   border-right: 1px solid var(--neutral-100);
   padding: 27px 18px;
   display: flex;
@@ -23,7 +23,7 @@
   align-items: center;
   gap: 11px;
   text-decoration: none;
-  color: var(--neutral-700);
+  color: white;
   font-size: 25px;
   font-weight: 700;
   margin: 0 10px 45px;
@@ -41,7 +41,7 @@
 }
 
 .admin-menu-title {
-  color: var(--neutral-500);
+  color: white;
   font-size: 10px;
   letter-spacing: 1.3px;
   font-weight: 700;
@@ -61,7 +61,7 @@
   gap: 12px;
   padding: 13px 12px;
   text-decoration: none;
-  color: var(--neutral-500);
+  color:white;
   font-size: 13px;
   border-radius: var(--radius-md);
   transition: 0.2s;
@@ -198,7 +198,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--grad-primary);
+  background: var(--neutral-700);
   color: white;
   padding: 27px 30px;
   border-radius: var(--radius-lg);
@@ -215,11 +215,13 @@
 .admin-welcome h1 {
   font-size: 25px;
   margin: 12px 0;
+  color: white;
 }
 
 .admin-welcome p {
   font-size: 13px;
   opacity: 0.85;
+  color: black;
 }
 
 .admin-welcome-icon {
